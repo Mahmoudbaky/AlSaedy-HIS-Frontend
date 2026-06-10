@@ -1,4 +1,4 @@
-import apiClient from 'src/lib/apiClient';
+import apiClient, { BASE_URL } from 'src/lib/apiClient';
 import { API_ENDPOINTS } from 'src/config/api';
 import axios from 'axios';
 // import { API_BASE_URL } from 'src/config/api';
@@ -106,7 +106,7 @@ class AuthService {
     try {
       // Use axios without interceptors for login (no token needed)
       const response = await axios.post<ApiResponse<LoginResponse>>(
-        `http://${import.meta.env.VITE_API_BASE_URL ?? window.location.hostname}:${import.meta.env.VITE_API_PORT}/api/${import.meta.env.VITE_API_VERSION}${API_ENDPOINTS.AUTH.LOGIN}`,
+        `${BASE_URL}${API_ENDPOINTS.AUTH.LOGIN}`,
         credentials,
         {
           headers: { 'Content-Type': 'application/json' },
@@ -136,7 +136,7 @@ class AuthService {
     try {
       // Use axios without interceptors for register (no token needed)
       const response = await axios.post<ApiResponse<RegisterResponse>>(
-        `http://${import.meta.env.VITE_API_BASE_URL ?? window.location.hostname}:${import.meta.env.VITE_API_PORT}/api/${import.meta.env.VITE_API_VERSION}${API_ENDPOINTS.AUTH.REGISTER}`,
+        `${BASE_URL}${API_ENDPOINTS.AUTH.REGISTER}`,
         data,
         {
           headers: { 'Content-Type': 'application/json' },
@@ -171,7 +171,7 @@ class AuthService {
     try {
       // Use axios without interceptors for refresh (avoid infinite loop)
       const response = await axios.post<ApiResponse<Tokens>>(
-        `http://${import.meta.env.VITE_API_BASE_URL ?? window.location.hostname}:${import.meta.env.VITE_API_PORT}/api/${import.meta.env.VITE_API_VERSION}${API_ENDPOINTS.AUTH.REFRESH}`,
+        `${BASE_URL}${API_ENDPOINTS.AUTH.REFRESH}`,
         { refreshToken },
         {
           headers: { 'Content-Type': 'application/json' },

@@ -4,13 +4,13 @@ import { API_ENDPOINTS } from 'src/config/api';
 // const nodeDev = import.meta.env.DEV
 const nodeProd = import.meta.env.PROD
 
-// `https://${import.meta.env.VITE_API_BASE_URL ?? window.location.hostname}:3001/api/${import.meta.env.VITE_API_VERSION}`
+export const BASE_URL = nodeProd
+  ? `${import.meta.env.VITE_BASE_URL}/api/${import.meta.env.VITE_API_VERSION}`
+  : `http://localhost:${import.meta.env.VITE_API_PORT}/api/${import.meta.env.VITE_API_VERSION}`;
 
 // Create axios instance
 export const apiClient = axios.create({
-  baseURL: nodeProd
-    ? `https://${import.meta.env.VITE_BASE_URL}/api/${import.meta.env.VITE_API_VERSION}`
-    : `http://localhost:${import.meta.env.VITE_API_PORT}/api/${import.meta.env.VITE_API_VERSION}`,
+  baseURL: BASE_URL,
   headers: {
     'Content-Type': 'application/json',
   },
@@ -92,9 +92,7 @@ apiClient.interceptors.response.use(
           message: string;
           data?: { accessToken: string; refreshToken: string };
         }>(
-          nodeProd
-            ? `https://${import.meta.env.VITE_BASE_URL}/api/${import.meta.env.VITE_API_VERSION}`
-            : `http://localhost:${import.meta.env.VITE_API_PORT}/api/${import.meta.env.VITE_API_VERSION}`,
+          `${BASE_URL}${API_ENDPOINTS.AUTH.REFRESH}`,
           { refreshToken },
           {
             headers: {
