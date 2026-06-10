@@ -1,5 +1,13 @@
 const dotenv = require("dotenv");
-const envConfig = dotenv.config({ path: ".env.production" });
+const path = require("path");
+
+const envPath = path.resolve(__dirname, ".env.production");
+const envConfig = dotenv.config({ path: envPath });
+
+if (envConfig.error) {
+  console.warn(`[ecosystem] Warning: could not load ${envPath}:`, envConfig.error.message);
+}
+
 const envVars = envConfig.parsed || {};
 
 module.exports = {
@@ -10,10 +18,9 @@ module.exports = {
       instances: 1,
       exec_mode: "fork",
       env: {
-        NODE_ENV: "production",
         PORT: 5174,
-        // Merge environment variables from .env.production
         ...envVars,
+        NODE_ENV: "production",
       },
       error_file: "./logs/pm2-error.log",
       out_file: "./logs/pm2-out.log",
@@ -22,7 +29,6 @@ module.exports = {
       autorestart: true,
       watch: false,
       max_memory_restart: "1G",
-      // Graceful shutdown
       kill_timeout: 5000,
       wait_ready: true,
       listen_timeout: 10000,
