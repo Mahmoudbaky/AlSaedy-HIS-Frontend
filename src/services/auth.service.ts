@@ -104,9 +104,10 @@ class AuthService {
   // Login
   async login(credentials: LoginCredentials): Promise<LoginResponse> {
     try {
-      // Use axios without interceptors for login (no token needed)
+      // Use axios without interceptors for login (no token needed).
+      // This app uses the no-OTP login endpoint; tokens are returned directly.
       const response = await axios.post<ApiResponse<LoginResponse>>(
-        `${BASE_URL}${API_ENDPOINTS.AUTH.LOGIN}`,
+        `${BASE_URL}${API_ENDPOINTS.AUTH.LOGIN_DIRECT}`,
         credentials,
         {
           headers: { 'Content-Type': 'application/json' },
