@@ -178,6 +178,13 @@ const getSidebarContent = (t: TFunction, isAdmin: boolean): MenuItem[] => [
             url: '/statistics/doctors',
             isPro: false,
           },
+          {
+            name: t('sidebar.unpaidServices'),
+            icon: 'receipt',
+            id: uniqueId(),
+            url: '/statistics/unpaid-services',
+            isPro: false,
+          },
         ],
       },
     ],

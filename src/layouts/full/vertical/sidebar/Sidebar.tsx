@@ -13,6 +13,7 @@ import {
   ScanLine,
   ShieldPlus,
   Stethoscope,
+  ReceiptText,
   Store,
   TestTube,
 } from 'lucide-react';
@@ -39,6 +40,7 @@ const SIDEBAR_ICON_MAP: Record<string, LucideIcon> = {
   shieldPlus: ShieldPlus,
   hospital: Hospital,
   stethoscope: Stethoscope,
+  receipt: ReceiptText,
   userCircle: CircleUser,
 };
 

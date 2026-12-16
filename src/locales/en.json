@@ -34,7 +34,8 @@
     "holyCapitalHospitalStatistics": "Holy Capital Hospital Statistics",
     "doctorStatistics": "Doctor Statistics",
     "administration": "Administration",
-    "users": "Users"
+    "users": "Users",
+    "unpaidServices": "Unpaid Services Follow-up"
   },
   "statistics": {
     "pageTitle": "Holy Capital Hospital Statistics",
@@ -144,5 +145,31 @@
     "signUpWithMeta": "Sign up with Meta",
     "alreadyHaveAnAccount": "Already have an account?",
     "signIn": "Sign in"
+  },
+  "unpaidServices": {
+    "title": "Unpaid Services Follow-up",
+    "description": "Services the doctor ordered during a visit that the patient left without paying for. Use the phone numbers to follow up with patients.",
+    "patientClass": "Patient type",
+    "classAll": "All",
+    "classCash": "Cash",
+    "classCredit": "Credit (companies)",
+    "search": "Search by patient name, file no., phone or visit no.",
+    "visitsCount": "Visits to follow up",
+    "servicesCount": "Unpaid services",
+    "unpaidTotal": "Unpaid services value",
+    "serial": "#",
+    "visitNo": "Visit no.",
+    "visitDate": "Visit date",
+    "doctor": "Doctor",
+    "fileNo": "File no.",
+    "patientName": "Patient name",
+    "phone": "Phone",
+    "visitTotal": "Unpaid total",
+    "unpaidServicesLabel": "Unpaid services",
+    "noData": "No unpaid services found for the selected period.",
+    "noResults": "No visits match your search.",
+    "rangeHint": "Maximum range is 31 days.",
+    "refunded": "Refunded",
+    "refundedHint": "Paid, then refunded"
   }
 }

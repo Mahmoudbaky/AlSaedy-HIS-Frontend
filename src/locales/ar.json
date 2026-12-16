@@ -34,7 +34,8 @@
     "holyCapitalHospitalStatistics": "إحصائيات  وزارة الصحة",
     "doctorStatistics": "إحصائيات الأطباء",
     "administration": "الإدارة",
-    "users": "المستخدمون"
+    "users": "المستخدمون",
+    "unpaidServices": "متابعة الخدمات غير المسددة"
   },
   "statistics": {
     "pageTitle": "إحصائيات  وزارة الصحة",
@@ -144,5 +145,31 @@
     "signUpWithMeta": "التسجيل بـ Meta",
     "alreadyHaveAnAccount": "لديك حساب بالفعل؟",
     "signIn": "تسجيل الدخول"
+  },
+  "unpaidServices": {
+    "title": "متابعة الخدمات غير المسددة",
+    "description": "الخدمات التي طلبها الطبيب خلال الزيارة وغادر المريض دون سدادها. استخدم أرقام الجوال للتواصل مع المرضى ومتابعتهم.",
+    "patientClass": "نوع التعامل",
+    "classAll": "الإجمالي",
+    "classCash": "نقدي",
+    "classCredit": "آجل (شركات)",
+    "search": "ابحث باسم المريض أو رقم الملف أو الجوال أو رقم الزيارة",
+    "visitsCount": "زيارات تحتاج متابعة",
+    "servicesCount": "خدمات غير مسددة",
+    "unpaidTotal": "قيمة الخدمات غير المسددة",
+    "serial": "مسلسل",
+    "visitNo": "رقم الزيارة",
+    "visitDate": "تاريخ الزيارة",
+    "doctor": "اسم الطبيب",
+    "fileNo": "رقم الملف",
+    "patientName": "اسم المريض",
+    "phone": "الجوال",
+    "visitTotal": "إجمالي غير المسدد",
+    "unpaidServicesLabel": "الخدمات غير المسددة",
+    "noData": "لا توجد خدمات غير مسددة في الفترة المحددة.",
+    "noResults": "لا توجد زيارات مطابقة للبحث.",
+    "rangeHint": "أقصى مدة 31 يومًا.",
+    "refunded": "مسترجع",
+    "refundedHint": "سُدِّدت ثم استُرجع مبلغها"
   }
 }

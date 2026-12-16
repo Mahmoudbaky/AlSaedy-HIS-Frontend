@@ -55,5 +55,6 @@ export const API_ENDPOINTS = {
     HOLY_CAPITAL_HOSPITALS: '/statistics/holy-capital-hospitals',
     DOCTORS: '/statistics/doctors',
     DENTAL_DOCTORS: '/statistics/dental-doctors',
+    UNPAID_SERVICES: '/statistics/unpaid-services',
   },
 } as const;

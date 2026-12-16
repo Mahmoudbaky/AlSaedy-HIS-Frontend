@@ -41,6 +41,7 @@ const HolyCapitalHospitalStatistics = Loadable(
   lazy(() => import('../views/statistics/HolyCapitalHospitals')),
 );
 const DoctorStatistics = Loadable(lazy(() => import('../views/statistics/Doctors')));
+const UnpaidServicesStatistics = Loadable(lazy(() => import('../views/statistics/UnpaidServices')));
 
 const Users = Loadable(lazy(() => import('../views/administration/Users')));
 
@@ -67,6 +68,7 @@ const Router = [
           { path: '/icons/iconify', element: <SolarIcon /> },
           { path: '/statistics/holy-capital-hospital', element: <HolyCapitalHospitalStatistics /> },
           { path: '/statistics/doctors', element: <DoctorStatistics /> },
+          { path: '/statistics/unpaid-services', element: <UnpaidServicesStatistics /> },
           { path: '/admin/users', element: <Users /> },
         ],
       },

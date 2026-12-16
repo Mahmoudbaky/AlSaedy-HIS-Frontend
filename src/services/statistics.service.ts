@@ -193,6 +193,38 @@ export interface DoctorStatisticsItem {
 
 export type DoctorsStatistics = DoctorStatisticsItem[];
 
+export type UnpaidServicesPatientClass = 'cash' | 'credit' | 'all';
+
+export interface UnpaidServicesFilters extends StatisticsFilters {
+  patientClass: UnpaidServicesPatientClass;
+}
+
+export interface UnpaidService {
+  code: string;
+  name: string | null;
+  cost: number;
+  groupAr: string | null;
+  groupEn: string | null;
+  /** Was paid, then refunded (Financial f_active 2/3). */
+  refunded: boolean;
+}
+
+export interface UnpaidServicesVisit {
+  visitNo: number;
+  visitDate: string;
+  fileNo: number;
+  patientClass: number;
+  patientName: string | null;
+  phone: string | null;
+  doctorAname: string | null;
+  doctorEname: string | null;
+  requiredAmount: number;
+  paidAmount: number;
+  difference: number;
+  unpaidAmount: number;
+  unpaidServices: UnpaidService[];
+}
+
 export interface ApiResponse<T> {
   success: boolean;
   message: string;
@@ -312,6 +344,40 @@ class StatisticsService {
         throw new Error(result.message || 'Failed to fetch dental doctor statistics');
       }
       throw error instanceof Error ? error : new Error('Failed to fetch dental doctor statistics');
+    }
+  }
+
+  // Get visits with services ordered by the doctor but not paid by the patient
+  async getUnpaidServices(filters: UnpaidServicesFilters): Promise<UnpaidServicesVisit[]> {
+    if (!authService.isAuthenticated()) {
+      throw new Error('No access token available');
+    }
+
+    try {
+      const response = await apiClient.get<ApiResponse<UnpaidServicesVisit[]>>(
+        API_ENDPOINTS.STATISTICS.UNPAID_SERVICES,
+        {
+          params: {
+            fromDate: this.formatDate(filters.fromDate),
+            toDate: this.formatDate(filters.toDate),
+            patientClass: filters.patientClass,
+          },
+        },
+      );
+
+      const result = response.data;
+
+      if (result.success && result.data) {
+        return result.data;
+      }
+
+      throw new Error(result.message || 'Failed to fetch unpaid services');
+    } catch (error) {
+      if (axios.isAxiosError(error) && error.response?.data) {
+        const result = error.response.data as ApiResponse<UnpaidServicesVisit[]>;
+        throw new Error(result.message || 'Failed to fetch unpaid services');
+      }
+      throw error instanceof Error ? error : new Error('Failed to fetch unpaid services');
     }
   }
 }
